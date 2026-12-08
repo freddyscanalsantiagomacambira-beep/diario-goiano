@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIÁRIO GOIANO — O Grupo Goiás · Volume I</title>
+<link rel="icon" href="logo-goias.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Special+Elite&family=Cinzel:wght@600;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#04081c;
+  --deep:#071033;
+  --blue:#3f56cf;
+  --ice:#e9eeff;
+  --ink:#0f2150;
+  --ink2:#2c46a8;
+  --paper1:#f4f7ff;
+  --paper2:#dfe7fa;
+  /* grão de papel (ruído fractal) */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.42'/%3E%3C/svg%3E");
+  /* granulado de couro */
+  --hide:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='460'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='460' height='460' filter='url(%23h)' opacity='0.5'/%3E%3C/svg%3E");
+}
+html,body{height:100%}
+body{
+  background:var(--navy);
+  color:#dfe7ff;
+  font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+  overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- FUNDO: AZULEJO ESCURO ---------- */
+.bg-tile{
+  position:fixed;inset:0;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23050c24'/%3E%3Cg stroke='%23132a63' stroke-width='2' fill='none'%3E%3Cpath d='M48 6 C70 26 70 70 48 90 C26 70 26 26 48 6 Z'/%3E%3Cpath d='M6 48 C26 28 70 28 90 48 C70 68 26 68 6 48 Z'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 0 A34 34 0 0 1 34 34 M96 0 A34 34 0 0 0 62 34 M0 96 A34 34 0 0 0 34 62 M96 96 A34 34 0 0 1 62 62'/%3E%3C/g%3E%3Cg fill='%231b3475'%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='96' cy='0' r='4'/%3E%3Ccircle cx='0' cy='96' r='4'/%3E%3Ccircle cx='96' cy='96' r='4'/%3E%3C/g%3E%3Cg stroke='%230e1c4a' stroke-width='1.4'%3E%3Crect x='0.7' y='0.7' width='94.6' height='94.6' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:96px 96px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.5) 38%,rgba(0,0,0,.9) 72%,#000 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.5) 38%,rgba(0,0,0,.9) 72%,#000 100%);
+}
+.bg-fade{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 46%, rgba(46,74,190,.34), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 118%, rgba(10,26,80,.85), transparent 70%),
+    linear-gradient(180deg, rgba(3,6,20,.94) 0%, rgba(4,9,30,.5) 30%, rgba(4,8,26,.35) 60%, rgba(3,6,20,.72) 100%);
+}
+.dust{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.dust i{
+  position:absolute;display:block;width:3px;height:3px;border-radius:50%;
+  background:rgba(210,225,255,.75);box-shadow:0 0 7px rgba(150,185,255,.9);
+  animation:float linear infinite;opacity:.5;
+}
+@keyframes float{
+  from{transform:translateY(102vh) translateX(0);opacity:0}
+  10%{opacity:.6}
+  90%{opacity:.5}
+  to{transform:translateY(-8vh) translateX(60px);opacity:0}
+}
+
+/* ---------- CABEÇALHO ---------- */
+header{
+  position:relative;z-index:10;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:12px 16px 6px;
+}
+header .mini-logo{
+  width:40px;height:40px;flex:0 0 auto;display:block;
+  border-radius:50%;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1.5px rgba(140,170,255,.55),0 0 16px rgba(80,110,255,.7),0 4px 10px rgba(0,0,0,.6);
+}
+header .mini-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.wordmark{text-align:center;line-height:1}
+.wordmark h1{
+  font-family:'Cinzel',Georgia,serif;font-weight:900;
+  font-size:clamp(19px,3.4vw,31px);letter-spacing:.22em;
+  color:#f2f6ff;
+  text-shadow:0 0 14px rgba(90,125,255,.75),0 0 34px rgba(50,80,220,.5),0 2px 0 #0a1236;
+}
+.wordmark small{
+  display:block;font-family:'Special Elite','Courier New',monospace;
+  font-size:clamp(8px,1.5vw,11px);letter-spacing:.42em;color:#8fa6e8;margin-top:4px;
+}
+.sound-btn{
+  position:fixed;top:14px;right:14px;z-index:60;
+  font-family:'Special Elite','Courier New',monospace;font-size:12px;letter-spacing:.12em;
+  color:#cfdaff;background:rgba(9,18,52,.85);
+  border:2px solid #3d55b8;border-radius:4px;padding:8px 12px;cursor:pointer;
+  box-shadow:0 0 14px rgba(50,80,200,.4),inset 0 0 12px rgba(30,55,150,.45);
+  transition:.18s;
+}
+.sound-btn:hover{background:#12245f;box-shadow:0 0 22px rgba(90,130,255,.7)}
+.sound-btn.off{color:#6f7fae;border-color:#26315e;box-shadow:none}
+
+/* ---------- PALCO / LIVRO 3D ---------- */
+.stage{
+  position:relative;z-index:5;flex:1;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  min-height:0;padding:4px 10px;
+}
+.scaler{
+  transform:scale(var(--s,1));
+  perspective:1900px;
+  perspective-origin:50% 42%;
+  transform-origin:center center;
+}
+/* inclinação 3D reativa ao mouse */
+.book-wrap{
+  position:relative;width:1120px;height:700px;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx,1.2deg)) rotateY(var(--ry,0deg));
+}
+.book{
+  position:relative;width:1120px;height:700px;z-index:2;
+  transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.4,0,.25,1);
+}
+.book.closed{transform:translateX(-280px)}
+/* sombra de contato na superfície */
+.shadow{
+  position:absolute;left:-34px;right:-34px;bottom:-74px;height:200px;z-index:1;
+  background:
+    radial-gradient(52% 46% at 50% 42%, rgba(0,0,0,.92) 0%, rgba(0,0,0,.62) 42%, rgba(0,0,0,.2) 70%, rgba(0,0,0,0) 100%),
+    radial-gradient(38% 30% at 50% 40%, rgba(30,60,170,.5) 0%, rgba(20,40,130,0) 75%);
+  filter:blur(16px);
+  transition:left .9s cubic-bezier(.4,0,.25,1),right .9s cubic-bezier(.4,0,.25,1);
+}
+.book.closed + .shadow{left:250px;right:250px}
+/* fitilho de fita */
+.ribbon{
+  position:absolute;left:50%;margin-left:-16px;bottom:-62px;
+  width:32px;height:132px;z-index:5;
+  background:linear-gradient(90deg,#0f1c58 0%,#2b3f9e 32%,#8fa4ec 52%,#32479f 62%,#0e1a4f 100%);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
+  box-shadow:0 10px 20px rgba(0,0,0,.55);
+  transition:opacity .5s;
+}
+.book.closed .ribbon{opacity:0}
+
+.base{
+  position:absolute;inset:-17px -19px -21px -19px;
+  background:
+    var(--hide),
+    linear-gradient(180deg,#101b4d 0%,#0b1340 42%,#070d2e 100%);
+  background-size:460px 460px,auto;
+  background-blend-mode:overlay,normal;
+  border-radius:7px 15px 15px 7px;
+  box-shadow:
+    0 52px 90px rgba(0,0,0,.8),
+    0 0 78px rgba(38,68,190,.32),
+    inset 0 0 0 2px rgba(96,124,236,.34),
+    inset 0 2px 0 rgba(150,175,255,.22);
+  z-index:1;transition:opacity .5s;
+}
+.base::after{ /* miolo: páginas empilhadas */
+  content:"";position:absolute;left:-7px;right:-7px;top:-10px;bottom:-10px;
+  border-radius:5px 13px 13px 5px;
+  background:repeating-linear-gradient(180deg,#eef2fd 0 1.5px,#c6d1ee 1.5px 3px);
+  box-shadow:inset 0 0 14px rgba(30,50,110,.55);
+  opacity:.6;z-index:-1;
+}
+.spine{
+  position:absolute;left:50%;top:-8px;bottom:-8px;width:96px;
+  transform:translateX(-50%);z-index:120;pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      rgba(4,8,26,0) 0%,
+      rgba(3,6,20,.30) 22%,
+      rgba(2,4,14,.62) 46%,
+      rgba(2,4,14,.72) 50%,
+      rgba(2,4,14,.62) 54%,
+      rgba(3,6,20,.30) 78%,
+      rgba(4,8,26,0) 100%);
+  transition:opacity .5s;
+}
+/* brilho de luz da página inteira */
+.book::after{
+  content:"";position:absolute;inset:-17px -19px -21px -19px;z-index:130;pointer-events:none;
+  background:
+    radial-gradient(58% 42% at var(--lx,30%) -4%, rgba(186,208,255,.15), rgba(186,208,255,0) 64%),
+    linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0) 26%, rgba(0,0,0,.1) 100%);
+  opacity:.95;transition:opacity .5s;
+}
+.book.closed .base,.book.closed .spine{opacity:0}
+.book.closed::after{opacity:0}
+
+.leaf{
+  position:absolute;left:50%;top:0;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.45,.05,.28,1);
+}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;
+  overflow:hidden;
+  background:
+    var(--grain),
+    linear-gradient(155deg,#f6f8fe 0%,#e7edfb 46%,#d6dff5 100%);
+  background-size:300px 300px,auto;
+  background-blend-mode:multiply,normal;
+  box-shadow:0 14px 34px rgba(2,6,26,.5);
+}
+.face.front{border-radius:3px 12px 12px 3px;box-shadow:inset 24px 0 34px -24px rgba(8,16,50,.6),0 14px 34px rgba(2,6,26,.5)}
+.face.back{border-radius:12px 3px 3px 12px;transform:rotateY(180deg);box-shadow:inset -24px 0 34px -24px rgba(8,16,50,.6),0 14px 34px rgba(2,6,26,.5)}
+/* luz + curvatura da folha perto da lombada */
+.face::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 16%),
+    linear-gradient(180deg,rgba(0,0,0,0) 68%,rgba(20,35,90,.14) 100%);
+}
+.face.front::before{
+  box-shadow:none;
+  background:
+    radial-gradient(24% 24% at 100% 100%, rgba(255,255,255,.75), rgba(255,255,255,0) 62%),
+    linear-gradient(90deg,rgba(14,24,62,.42) 0,rgba(14,24,62,.16) 3%,rgba(14,24,62,.04) 8%,rgba(14,24,62,0) 14%),
+    linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 15%),
+    linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(18,32,86,.13) 100%),
+    radial-gradient(130% 80% at 76% -6%, rgba(255,255,255,.6), rgba(255,255,255,0) 62%);
+}
+.face.back::before{
+  background:
+    radial-gradient(24% 24% at 0% 100%, rgba(255,255,255,.75), rgba(255,255,255,0) 62%),
+    linear-gradient(270deg,rgba(14,24,62,.42) 0,rgba(14,24,62,.16) 3%,rgba(14,24,62,.04) 8%,rgba(14,24,62,0) 14%),
+    linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 15%),
+    linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(18,32,86,.13) 100%),
+    radial-gradient(130% 80% at 24% -6%, rgba(255,255,255,.6), rgba(255,255,255,0) 62%);
+}
+/* textura de papel envelhecido */
+.face::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:
+    radial-gradient(circle at 16% 10%, rgba(255,255,255,.7), transparent 42%),
+    radial-gradient(circle at 86% 92%, rgba(120,148,214,.32), transparent 52%),
+    repeating-linear-gradient(94deg, rgba(40,70,160,.035) 0 1px, transparent 1px 4px);
+}
+/* reflexo que varre a folha durante a virada */
+.glare{
+  position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+  transition:opacity .3s ease;
+  background:linear-gradient(102deg,
+    rgba(255,255,255,0) 24%,
+    rgba(255,255,255,.34) 42%,
+    rgba(24,40,96,.2) 58%,
+    rgba(12,22,60,.4) 100%);
+}
+.leaf.turning .glare{opacity:.85}
+.leaf.turning .face{box-shadow:-26px 6px 44px rgba(2,6,26,.62),inset 0 0 44px rgba(20,36,96,.2)}
+
+/* ---------- CONTEÚDO DAS PÁGINAS ---------- */
+.pg{
+  position:absolute;inset:0;padding:38px 40px 44px;
+  display:flex;flex-direction:column;justify-content:center;
+  color:var(--ink);
+}
+.pg.anim{animation:pgIn .7s cubic-bezier(.2,.7,.3,1) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.kicker{
+  font-family:'Special Elite','Courier New',monospace;
+  font-size:11px;letter-spacing:.34em;color:var(--ink2);
+  text-transform:uppercase;text-align:center;
+}
+.ttl{
+  font-family:'Cinzel',Georgia,serif;font-weight:900;
+  font-size:34px;line-height:1.06;text-align:center;margin-top:8px;
+  color:#152b6b;letter-spacing:.03em;
+  text-shadow:0 1px 0 #fff,0 3px 12px rgba(30,60,170,.28);
+}
+.ttl em{font-family:'Playfair Display',serif;font-style:italic;color:#2f4ac0}
+.rule{
+  display:flex;align-items:center;gap:9px;margin:13px 0 14px;color:#3d59bd;
+}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#5f7ad6,transparent)}
+.rule span{
+  font-size:0;letter-spacing:0;
+  width:9px;height:9px;display:inline-block;background:#3f5bcb;
+  transform:rotate(45deg);
+  border:1px solid rgba(16,34,100,.75);
+  box-shadow:0 0 0 3.5px rgba(63,91,203,.16),0 1px 0 rgba(255,255,255,.95);
+}
+.body{font-size:15.4px;line-height:1.78;color:#16265a;flex:0 1 auto;overflow:hidden}
+.body p{margin-bottom:11px;text-align:justify;hyphens:auto}
+.body p:first-child::first-letter{
+  font-family:'Cinzel',serif;font-size:44px;font-weight:900;float:left;
+  line-height:.86;padding:5px 9px 0 0;color:#2f4ac0;
+}
+.flagline{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  margin:6px auto 12px;padding:7px 8px;max-width:96%;
+  font-family:'Special Elite','Courier New',monospace;font-size:11px;letter-spacing:.14em;
+  color:#283f96;
+  border-top:1px solid rgba(50,80,190,.42);border-bottom:1px solid rgba(50,80,190,.42);
+  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(226,233,251,.5));
+}
+.flagline .chip{
+  width:11px;height:11px;border-radius:2px;display:inline-block;border:1px solid rgba(10,20,60,.5);
+  box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.flagline .chip.red{background:#c1404b}
+.flagline .chip.blue{background:#4a5ad9}
+.flagline i{font-style:normal;color:#8093dd}
+.flagline em{
+  flex-basis:100%;text-align:center;font-style:italic;font-size:11.5px;
+  letter-spacing:.05em;color:#4b61b0;margin-top:2px;
+}
+.quote{
+  margin:10px auto 4px;padding:10px 16px;max-width:92%;
+  border-top:1px solid rgba(50,80,190,.5);border-bottom:1px solid rgba(50,80,190,.5);
+  font-style:italic;font-weight:700;font-size:16.5px;line-height:1.5;text-align:center;
+  color:#1c327d;text-shadow:0 1px 0 rgba(255,255,255,.9);
+}
+.stamp{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;
+  font-family:'Special Elite','Courier New',monospace;font-size:9px;letter-spacing:.18em;
+  color:#3a55b6;border:1.5px solid rgba(58,85,182,.6);border-radius:3px;
+  padding:7px 4px;opacity:.75;
+  box-shadow:inset 0 0 10px rgba(60,90,200,.18);
+}
+.pnum{
+  position:absolute;bottom:13px;left:0;right:0;text-align:center;
+  font-family:'Special Elite','Courier New',monospace;font-size:11px;letter-spacing:.3em;
+  color:#5468b4;
+}
+.pnum::before{content:"— ";opacity:.6}
+.pnum::after{content:" —";opacity:.6}
+.corner{position:absolute;width:26px;height:26px;border:2px solid rgba(60,90,200,.45);pointer-events:none}
+.corner.tl{left:14px;top:14px;border-right:0;border-bottom:0}
+.corner.tr{right:14px;top:14px;border-left:0;border-bottom:0}
+.corner.bl{left:14px;bottom:14px;border-right:0;border-top:0}
+.corner.br{right:14px;bottom:14px;border-left:0;border-top:0}
+
+/* ---------- CAPA (couro) ---------- */
+.face.cover{
+  background:
+    var(--hide),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,0) 1px 3px),
+    linear-gradient(148deg,#122057 0%,#0c1542 42%,#070d2e 100%);
+  background-size:460px 460px,auto,auto;
+  background-blend-mode:overlay,normal,normal;
+  color:#e7edff;
+  border-radius:3px 14px 14px 3px;
+  box-shadow:
+    inset 0 0 0 3px rgba(120,148,255,.28),
+    inset 0 0 0 8px rgba(4,8,30,.55),
+    inset 0 0 0 9.5px rgba(150,178,255,.34),
+    inset 28px 0 40px -26px rgba(0,0,0,.95),
+    inset 0 -22px 40px -30px rgba(0,0,0,.9),
+    0 18px 44px rgba(0,0,0,.62);
+}
+.face.cover::before{
+  background:
+    radial-gradient(90% 60% at var(--cx,34%) 8%, rgba(180,205,255,.20), rgba(180,205,255,0) 60%),
+    linear-gradient(200deg, rgba(255,255,255,.10) 0, rgba(255,255,255,0) 34%),
+    linear-gradient(90deg, rgba(0,0,0,.42) 0, rgba(0,0,0,0) 7%),
+    radial-gradient(120% 100% at 50% 120%, rgba(0,0,0,.55), rgba(0,0,0,0) 70%);
+}
+.face.cover::after{
+  opacity:1;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 2px,rgba(0,0,0,0) 2px 4px),
+    radial-gradient(circle at 50% 46%, rgba(70,104,236,.22), transparent 62%);
+}
+.cover .pg{align-items:center;justify-content:center;text-align:center;padding:40px 46px;z-index:3}
+.badge{
+  width:184px;height:184px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 34% 28%,#ffffff,#eef1fb 58%,#d3dbf3 100%);
+  padding:13px;
+  box-shadow:
+    0 0 0 2px rgba(140,166,255,.5),
+    0 0 0 7px rgba(9,16,48,.75),
+    0 0 0 8.5px rgba(150,176,255,.42),
+    0 0 46px rgba(74,110,255,.55),
+    0 16px 34px rgba(0,0,0,.6),
+    inset 0 3px 10px rgba(0,0,0,.35);
+  animation:badgePulse 4.4s ease-in-out infinite;
+}
+@keyframes badgePulse{
+  0%,100%{box-shadow:0 0 0 2px rgba(140,166,255,.45),0 0 0 7px rgba(9,16,48,.75),0 0 0 8.5px rgba(150,176,255,.38),0 0 40px rgba(74,110,255,.45),0 16px 34px rgba(0,0,0,.6),inset 0 3px 10px rgba(0,0,0,.35)}
+  50%{box-shadow:0 0 0 2px rgba(160,186,255,.6),0 0 0 7px rgba(9,16,48,.8),0 0 0 8.5px rgba(170,195,255,.55),0 0 70px rgba(96,134,255,.75),0 16px 34px rgba(0,0,0,.6),inset 0 3px 10px rgba(0,0,0,.35)}
+}
+.badge img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.cover h2{
+  font-family:'Cinzel',Georgia,serif;font-weight:900;
+  font-size:52px;line-height:1;letter-spacing:.08em;margin-top:24px;
+  color:#eef3ff;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.35),
+    0 -1px 0 rgba(0,0,0,.85),
+    0 3px 0 rgba(2,6,24,.75),
+    0 6px 16px rgba(0,0,0,.7),
+    0 0 34px rgba(88,124,255,.45);
+}
+.cover .sub{
+  font-family:'Special Elite','Courier New',monospace;font-size:12.5px;
+  letter-spacing:.34em;color:#a9bdf5;margin-top:13px;
+  text-shadow:0 -1px 0 rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14);
+}
+.cover .orn{margin-top:15px;color:#8ba3ec;letter-spacing:.55em;font-size:16px}
+.cover .hint{
+  margin-top:28px;font-family:'Special Elite','Courier New',monospace;
+  font-size:13px;letter-spacing:.24em;color:#e6ecff;
+  border:1.6px solid rgba(150,178,255,.55);border-radius:99px;padding:12px 26px;
+  background:linear-gradient(180deg,rgba(30,50,130,.6),rgba(12,22,64,.6));
+  box-shadow:0 0 22px rgba(70,110,255,.45),inset 0 1px 0 rgba(190,210,255,.35),inset 0 -6px 14px rgba(4,8,30,.7);
+  animation:hintBlink 2.4s ease-in-out infinite;
+}
+@keyframes hintBlink{0%,100%{opacity:.8;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.cover .vol{
+  position:absolute;bottom:22px;left:0;right:0;text-align:center;
+  font-family:'Special Elite','Courier New',monospace;font-size:10.5px;letter-spacing:.4em;color:#8296db;
+}
+
+/* ---------- PÁGINA 2: MIGUEL MINHA JANELA TA ABERTA! ---------- */
+.face.pg2 .pg{padding:34px 28px 40px}
+.janela-head{text-align:center;margin-bottom:8px}
+.janela-head .ttl{font-size:27px}
+.janela-wall{
+  flex:1;position:relative;overflow:hidden;
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
+  gap:5px 7px;padding:8px 2px;
+  border-top:1px dashed rgba(55,85,200,.45);border-bottom:1px dashed rgba(55,85,200,.45);
+  background:radial-gradient(circle at 50% 50%,rgba(120,150,255,.14),transparent 70%);
+}
+.jl{
+  font-family:'Special Elite','Courier New',monospace;
+  color:#1d3483;font-size:var(--fs,13px);font-weight:var(--fw,400);
+  transform:rotate(var(--r,0deg));opacity:var(--o,.7);
+  white-space:nowrap;cursor:pointer;user-select:none;line-height:1.18;
+  text-shadow:0 0 5px rgba(244,247,255,.98),0 0 11px rgba(244,247,255,.9),0 1px 0 rgba(255,255,255,.95);
+  transition:transform .12s,color .12s;
+}
+.jl:hover{color:#0b1a5e;transform:rotate(var(--r,0deg)) scale(1.16);text-shadow:0 0 10px rgba(60,95,230,.8)}
+.jl.hero{
+  position:absolute;left:0;right:0;text-align:center;
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:900;
+  font-size:30px;color:#12246b;opacity:.96;letter-spacing:-.01em;
+  text-shadow:0 0 16px rgba(80,120,255,.55),0 2px 0 #fff;
+}
+.jl.hero.h1{top:26%;transform:rotate(-3.5deg)}
+.jl.hero.h2{top:52%;transform:rotate(2.6deg);font-size:26px;color:#2a41b5}
+.janela-foot{
+  text-align:center;font-style:italic;font-size:13.5px;color:#2b3f8f;
+  margin-top:9px;line-height:1.5;
+}
+.janela-foot b{font-family:'Special Elite',monospace;font-style:normal;letter-spacing:.1em;color:#16265a}
+
+/* ---------- PÁGINA 3: OS DONOS / AURA ---------- */
+.face.pg3 .pg{align-items:center;text-align:center;justify-content:center;padding:40px 34px}
+.aura-frame{
+  width:100%;border:2.5px double rgba(50,80,200,.75);border-radius:6px;
+  padding:26px 20px 24px;position:relative;
+  background:radial-gradient(circle at 50% 40%,rgba(120,150,255,.2),rgba(255,255,255,.4) 70%);
+  box-shadow:0 0 30px rgba(70,105,240,.28),inset 0 0 24px rgba(90,125,240,.2);
+}
+.aura-frame .corner{width:20px;height:20px;border-color:rgba(50,80,200,.85)}
+.aura-kicker{
+  font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.36em;
+  color:#3350bd;text-transform:uppercase;margin-bottom:14px;
+}
+.aura-txt{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:25px;line-height:1.42;color:#132665;
+}
+.aura-txt .nm{
+  font-weight:900;font-style:italic;color:#2b45c4;
+  text-shadow:0 0 14px rgba(75,110,255,.75),0 1px 0 #fff;
+}
+.aura-txt .amp{color:#5f7ad8;font-weight:900;padding:0 2px}
+.aura-txt .aura{
+  display:inline-block;font-weight:900;color:#12246e;
+  background:linear-gradient(90deg,#2f4ac0,#6b8bff,#2f4ac0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 0 10px rgba(90,130,255,.9));
+  animation:auraGlow 2.4s ease-in-out infinite;
+}
+@keyframes auraGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(90,130,255,.7))}50%{filter:drop-shadow(0 0 20px rgba(120,160,255,1))}}
+.cards{display:flex;gap:9px;margin-top:20px;width:100%}
+.card{
+  flex:1;border:1.6px solid rgba(55,85,205,.6);border-radius:5px;padding:10px 5px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(214,225,250,.7));
+  box-shadow:0 4px 12px rgba(20,40,120,.16);
+}
+.card b{
+  display:block;font-family:'Cinzel',serif;font-size:15.5px;letter-spacing:.06em;
+  color:#22399f;margin-bottom:4px;
+}
+.card span{font-family:'Special Elite',monospace;font-size:9.5px;letter-spacing:.14em;color:#41549f;line-height:1.45;display:block}
+.aura-sub{
+  margin-top:18px;font-style:italic;font-size:14.5px;color:#26397f;line-height:1.6;
+}
+.aura-sub b{font-style:normal;font-family:'Special Elite',monospace;letter-spacing:.08em;color:#16265a}
+
+/* ---------- PÁGINA FINAL ---------- */
+.face.pg10 .ttl{font-size:31px}
+.face.pg10 .body{font-size:14.6px;line-height:1.7}
+.gh-line{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:11px auto 9px;padding:8px 12px;max-width:96%;
+  border:1.4px solid rgba(45,70,180,.5);border-radius:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(212,223,249,.72));
+  box-shadow:0 5px 13px rgba(20,40,120,.18),inset 0 1px 0 #fff;
+  font-family:'Special Elite','Courier New',monospace;font-size:14px;letter-spacing:.12em;
+  color:#1c3075;
+}
+.gh-badge{
+  width:34px;height:34px;border-radius:8px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#232b36 0%,#0d1117 100%);
+  box-shadow:0 3px 9px rgba(10,20,60,.4),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1.5px rgba(12,22,60,.5);
+}
+.gh-line .octo{width:21px;height:21px;fill:#f0f3f8}
+.gh-line b{font-weight:700;color:#12246e;text-shadow:0 1px 0 #fff}
+.gh-line i{font-style:normal;color:#6f86d8}
+.finale{
+  text-align:center;margin-top:auto;padding-top:10px;
+}
+.finale .big{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;letter-spacing:.18em;color:#22399f;
+}
+.sig{
+  font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.3em;color:#41549f;margin-top:8px;
+}
+
+/* ---------- CONTRA-CAPA ---------- */
+.face.backcover{
+  background:
+    var(--hide),
+    linear-gradient(155deg,#111d54,#0a1240 55%,#060c2b);
+  background-size:460px 460px,auto;
+  background-blend-mode:overlay,normal;
+  color:#dbe4ff;border-radius:12px 3px 3px 12px;
+  box-shadow:inset -24px 0 36px -22px rgba(0,0,0,.95),0 14px 34px rgba(2,6,26,.5),
+    inset 0 0 0 3px rgba(120,148,255,.22),inset 0 0 0 8px rgba(4,8,30,.5);
+}
+.face.backcover::before{
+  background:
+    radial-gradient(90% 60% at 70% 6%, rgba(180,205,255,.16), rgba(180,205,255,0) 60%),
+    linear-gradient(90deg, rgba(0,0,0,0) 93%, rgba(0,0,0,.45) 100%);
+}
+.face.backcover::after{opacity:1;background:radial-gradient(circle at 50% 50%,rgba(70,100,230,.24),transparent 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px)}
+.face.backcover .pg{align-items:center;justify-content:center;text-align:center}
+.face.backcover h3{font-family:'Cinzel',serif;font-size:30px;letter-spacing:.14em;color:#f0f4ff;text-shadow:0 0 18px rgba(90,130,255,.7)}
+.face.backcover p{font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.2em;color:#93a8e8;margin-top:14px;line-height:2}
+.face.backcover .tiny{font-size:10px;letter-spacing:.34em;color:#6d81c9;margin-top:26px}
+
+/* ---------- CONTROLES ---------- */
+.bar{
+  position:relative;z-index:20;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:8px 14px 16px;
+}
+.navb{
+  font-family:'Cinzel',serif;font-size:20px;line-height:1;
+  width:52px;height:52px;border-radius:50%;cursor:pointer;
+  color:#e6ecff;background:linear-gradient(180deg,#132258,#0a1240);
+  border:2px solid #4359c6;
+  box-shadow:0 0 18px rgba(60,95,230,.5),inset 0 0 14px rgba(50,80,200,.5),0 6px 14px rgba(0,0,0,.5);
+  transition:.15s;
+}
+.navb:hover:not(:disabled){transform:translateY(-3px) scale(1.06);box-shadow:0 0 30px rgba(110,150,255,.9),inset 0 0 16px rgba(70,105,230,.6)}
+.navb:active:not(:disabled){transform:scale(.94)}
+.navb:disabled{opacity:.28;cursor:default;box-shadow:none}
+.hud{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:210px}
+#label{
+  font-family:'Special Elite','Courier New',monospace;font-size:12.5px;letter-spacing:.24em;
+  color:#a8bcf2;text-shadow:0 0 10px rgba(70,105,230,.7);
+}
+.dots{display:flex;gap:9px}
+.dots i{
+  width:11px;height:11px;border-radius:50%;cursor:pointer;
+  background:#0e1a4c;border:1.6px solid #3d53b5;transition:.2s;
+}
+.dots i:hover{border-color:#8aa4ff}
+.dots i.on{background:linear-gradient(180deg,#8fb0ff,#4a68e8);border-color:#c3d2ff;box-shadow:0 0 12px rgba(120,155,255,.95)}
+.help{
+  position:relative;z-index:20;padding:0 12px 12px;text-align:center;
+  max-width:100%;line-height:1.75;
+  font-family:'Special Elite','Courier New',monospace;font-size:10.5px;letter-spacing:.24em;color:#5f72b9;
+}
+
+/* ---------- CRT RETRO ---------- */
+.crt{position:fixed;inset:0;z-index:80;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);
+  opacity:.16;
+}
+.vig{position:fixed;inset:0;z-index:81;pointer-events:none;
+  box-shadow:inset 0 0 190px rgba(0,0,0,.85),inset 0 0 60px rgba(0,0,0,.5);
+}
+.flick{position:fixed;inset:0;z-index:82;pointer-events:none;background:#7fa0ff;opacity:0;animation:flick 7s steps(1) infinite;mix-blend-mode:overlay}
+@keyframes flick{0%,96%{opacity:0}97%{opacity:.05}98%{opacity:0}99%{opacity:.04}100%{opacity:0}}
+
+@media (max-width:640px){
+  .sound-btn{top:8px;right:8px;padding:6px 9px;font-size:10px;letter-spacing:.06em}
+  .hud{min-width:150px}
+  header{gap:8px;padding:10px 92px 4px 8px}
+  header .mini-logo{width:30px;height:30px}
+  .wordmark h1{font-size:15px;letter-spacing:.14em}
+  .wordmark small{font-size:7.5px;letter-spacing:.18em}
+  .help{font-size:9px;letter-spacing:.14em}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-tile"></div>
+<div class="bg-fade"></div>
+<div class="dust" id="dust"></div>
+
+<header>
+  <span class="mini-logo"><img src="logo-goias.png" alt="Logo do servidor Goiás"></span>
+  <div class="wordmark">
+    <h1>DIÁRIO GOIANO</h1>
+    <small>ARQUIVO DO GRUPO GOIÁS · VOLUME I</small>
+  </div>
+</header>
+
+<button class="sound-btn" id="soundBtn" title="Liga/desliga os efeitos sonoros">🔊 SOM: LIGADO</button>
+
+<main class="stage">
+  <div class="scaler" id="scaler">
+    <div class="book-wrap" id="bookWrap">
+    <div class="book closed" id="book">
+      <div class="base"></div>
+      <div class="spine"></div>
+      <div class="ribbon"></div>
+
+      <!-- FOLHA 1: CAPA (pág 1) + PÁGINA 2 (janela) -->
+      <div class="leaf" data-l="1">
+        <div class="face front cover">
+          <div class="pg">
+            <div class="badge">
+              <img src="logo-goias.png" alt="Logo do servidor Goiás">
+            </div>
+            <h2>DIÁRIO<br>GOIANO</h2>
+            <div class="sub">O GRUPO GOIÁS · MEMÓRIAS SAGRADAS</div>
+            <div class="orn">✦ ❖ ✦</div>
+            <div class="hint">▶  CLIQUE PARA ABRIR O LIVRO</div>
+            <div class="vol">VOLUME I · DESDE SEMPRE · PARA SEMPRE</div>
+          </div>
+        </div>
+        <div class="face back pg2">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="janela-head">
+              <div class="kicker">Página 02 · O Grito Que Ecoou</div>
+              <div class="ttl">A Janela De <em>Miguel</em></div>
+            </div>
+            <div class="janela-wall" id="janelaWall"></div>
+            <div class="janela-foot">E assim, às 3h47 da manhã, um simples grito virou <b>LENDA NACIONAL</b> do servidor.</div>
+            <div class="pnum">2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLHA 2: pág 3 (donos) + pág 4 -->
+      <div class="leaf" data-l="2">
+        <div class="face front pg3">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="stamp">ARQUIVO 03 · OS DONOS</div>
+            <div class="aura-frame">
+              <div class="aura-kicker">✦ Regra nº 1 do servidor ✦</div>
+              <div class="aura-txt">
+                Donos do maior grupo de amigos da história:
+                <span class="nm">FazGhost</span> <span class="amp">&</span> <span class="nm">Ragy</span> <span class="amp">&</span> <span class="nm">Gaba</span>,
+                simplesmente as pessoas com mais <span class="aura">aura</span>.
+              </div>
+              <div class="cards">
+                <div class="card"><b>FazGhost</b><span>AURA NÍVEL CHEFE</span></div>
+                <div class="card"><b>Ragy</b><span>AURA IMENSURÁVEL</span></div>
+                <div class="card"><b>Gaba</b><span>AURA LENDÁRIA</span></div>
+              </div>
+              <div class="aura-sub">Não é opinião. É <b>FATO DOCUMENTADO</b> neste diário.</div>
+            </div>
+            <div class="pnum">3</div>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="stamp">ARQUIVO 01 · GOIÁS VERMELHO</div>
+            <div class="kicker">Capítulo I</div>
+            <div class="ttl">Onde Tudo <em>Começou</em></div>
+            <div class="rule"><span>✦</span></div>
+            <div class="body">
+              <p>Tudo começou numa call de FIFA. FazGhost e Ragy estavam partidas atrás de partidas, no auge da madrugada, quando o FazGhost caiu de paraquedas num clube "bugado": o <b>Goiás Vermelho</b>.</p>
+              <p>Era o time mais quebrado, mais feio e mais engraçado do jogo — e mesmo assim a gente escolheu ele. Virou piada interna, depois apelido, depois servidor. Foi ali, naquele clube impossível, que tudo começou.</p>
+              <p>O brasão era vermelho, o coração também. Até o dia em que a gente virou tudo pra azul — porque o Discord é azul, e essa aqui é a nossa casa.</p>
+            </div>
+            <div class="flagline">
+              <span class="chip red"></span>GOIÁS VERMELHO
+              <i>▸</i>
+              <span class="chip blue"></span>GOIÁS AZUL
+              <em>porque o discord é azul</em>
+            </div>
+            <div class="quote">"Nasceu de um FIFA bugado —<br>e de uma amizade que não desbuga."</div>
+            <div class="pnum">4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLHA 3: pág 5 + pág 6 -->
+      <div class="leaf" data-l="3">
+        <div class="face front">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="stamp">ARQUIVO 02 · 03:47 AM</div>
+            <div class="kicker">Capítulo II</div>
+            <div class="ttl">A <em>Madrugada</em></div>
+            <div class="rule"><span>☾</span></div>
+            <div class="body">
+              <p>Existem duas versões do Goiás: a de dia, e a que só quem resistiu até o fim conhece. Aquela das três da manhã, quando o mundo inteiro desliga e a call continua rodando sozinha.</p>
+              <p>Ninguém conseguia mesmo dormir. Alguém contava uma história, outro ria demais, o terceiro jurava que ia dormir — e não ia. A única luz acesa era a do monitor, e ali dentro cabia tudo: piada, conselho, briga boba, silêncio confortável.</p>
+              <p>Enquanto o mundo dormia, nós escrevíamos história.</p>
+            </div>
+            <div class="quote">"Enquanto o mundo dormia,<br>nós escrevíamos história."</div>
+            <div class="pnum">5</div>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="stamp">ARQUIVO 03 · MEMES SAGRADOS</div>
+            <div class="kicker">Capítulo III</div>
+            <div class="ttl">As <em>Risadas</em></div>
+            <div class="rule"><span>✦</span></div>
+            <div class="body">
+              <p>O Goiás tem um dom raro: transformar qualquer coisa em risada. Um erro vira meme. Uma queda vira legenda. Um áudio de dois segundos vira série com continuação.</p>
+              <p>Tem piada que só a gente entende — e é exatamente por isso que ela dói de rir. Quem escuta de fora não pega nada; quem já tá dentro tá chorando antes da metade da frase.</p>
+              <p>Foram milhares de mensagens. Nenhuma delas foi esquecida.</p>
+            </div>
+            <div class="quote">"O que o mundo chamava de besteira,<br>a gente guardava como memória."</div>
+            <div class="pnum">6</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLHA 4: pág 7 + pág 8 -->
+      <div class="leaf" data-l="4">
+        <div class="face front">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="stamp">ARQUIVO 04 · IRMANDADE</div>
+            <div class="kicker">Capítulo IV</div>
+            <div class="ttl">A <em>Lealdade</em></div>
+            <div class="rule"><span>⚔</span></div>
+            <div class="body">
+              <p>Vários grupos prometem "somos família". O Goiás não prometeu nenhuma vez: ele provou, toda vez que precisou.</p>
+              <p>Quando um caía, os outros apareciam. Quando um sumia, procuravam. Não existia "problema seu" — existia problema de todo mundo. Nunca faltou gente pra responder, pra ouvir, pra ficar online só pra ninguém falar sozinho.</p>
+              <p>Abriram espaço pra cada um ser exatamente quem é, sem máscara, sem medo de julgamento. E é por isso que ninguém quis sair.</p>
+            </div>
+            <div class="quote">"Ninguém fica pra trás.<br>Nunca foi regra — foi lei."</div>
+            <div class="pnum">7</div>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="stamp">ARQUIVO 05 · OS DONOS</div>
+            <div class="kicker">Capítulo V</div>
+            <div class="ttl">Os <em>Guerreiros</em></div>
+            <div class="rule"><span>❖</span></div>
+            <div class="body">
+              <p>Três nomes ecoam toda vez que alguém pergunta quem tava no comando daquilo tudo: <b>FazGhost, Ragy e Gaba</b>. Donos do maior grupo de amigos da história — e não por título, por pura presença.</p>
+              <p>E tem o Miguel, que sem querer virou o homem da casa mais aberta do servidor, e o resto da gangue que transformou um chat qualquer em lugar de morar.</p>
+            </div>
+            <div class="quote">"Simplesmente as pessoas<br>com mais <em>aura</em>."</div>
+            <div class="pnum">8</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLHA 5: pág 9 + pág 10 -->
+      <div class="leaf" data-l="5">
+        <div class="face front">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="stamp">ARQUIVO 06 · TEMPESTADE</div>
+            <div class="kicker">Capítulo VI</div>
+            <div class="ttl">A <em>Batalha</em></div>
+            <div class="rule"><span>⚡</span></div>
+            <div class="body">
+              <p>Nem tudo foi fácil. Tiveram discussões estúpidas — de time, de meme, de quem devia falar primeiro, de absolutamente nada —, mal-entendidos e dias em que parecia que o fim tinha chegado: canal quieto, gente irritada, aquele frio de "será que acabou?".</p>
+              <p>Porém grupos frágeis quebram no primeiro impacto. O Goiás aguentou tudo — porque o que une gente de verdade nunca é estar sempre de acordo, é voltar depois da discordância.</p>
+              <p>Cada crise virou capítulo. Cada volta virou força. A tempestade passou e o grupo continuou de pé, mais alto do que antes.</p>
+            </div>
+            <div class="quote">"Sofremos juntos. Crescemos juntos.<br>Voltamos mais fortes."</div>
+            <div class="pnum">9</div>
+          </div>
+        </div>
+        <div class="face back pg10">
+          <div class="pg">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="stamp">ARQUIVO 07 · ETERNIDADE</div>
+            <div class="kicker">Capítulo VII</div>
+            <div class="ttl">Para <em>Sempre</em></div>
+            <div class="rule"><span>✦</span></div>
+            <div class="body">
+              <p>Um dia os servidores fecham. Os grupos somem. As telas apagam. Mas o que a gente viveu não mora em servidor — mora em quem viveu.</p>
+              <p>O Diário Goiano existe por isso: pra que ninguém nunca esqueça que existiu um grupo chamado Goiás, e que ele foi, sem exagero nenhum, o maior de todos.</p>
+              <p>Pra cada nome que entrou e deixou um pedaço aqui dentro — e principalmente pra eles:</p>
+              <div class="gh-line">
+                <b>FazGhost</b><i>&</i><b>Ragy</b><i>&</i><b>Gaba</b>
+              </div>
+              <p>Enquanto um único membro lembrar, o Goiás continua online.</p>
+            </div>
+            <div class="finale">
+              <div class="big">FIM DO VOLUME I</div>
+              <div class="sig">DIÁRIO GOIANO · GOIÁS PRA SEMPRE ✦</div>
+            </div>
+            <div class="pnum">10</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOLHA 6: contra-capa -->
+      <div class="leaf" data-l="6">
+        <div class="face front backcover">
+          <div class="pg">
+            <div class="badge" style="width:132px;height:132px">
+              <img src="logo-goias.png" alt="Logo do servidor Goiás">
+            </div>
+            <h3>ATÉ AQUI</h3>
+            <p>OBRIGADO POR LER<br>O MAIOR GRUPO DE AMIGOS DA HISTÓRIA</p>
+            <div class="tiny">✦ DIÁRIO GOIANO · VOLUME I ✦</div>
+          </div>
+        </div>
+        <div class="face back"></div>
+      </div>
+
+    </div>
+    <div class="shadow"></div>
+    </div>
+  </div>
+</main>
+
+<div class="bar">
+  <button class="navb" id="prev" aria-label="Página anterior">◀</button>
+  <div class="hud">
+    <span id="label">CAPA</span>
+    <div class="dots" id="dots"></div>
+  </div>
+  <button class="navb" id="next" aria-label="Próxima página">▶</button>
+</div>
+<div class="help">SETAS ← → DO TECLADO · CLIQUE NAS SETAS · TOQUE E ARRASTE · C=FECHAR</div>
+
+<div class="crt"></div>
+<div class="vig"></div>
+<div class="flick"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =======================================================
+   ÁUDIO — efeitos sonoros realistas e épicos (Web Audio)
+   ======================================================= */
+var AC=null,DEST=null,NB=null,ambient=null,soundOn=true;
+
+function audio(){
+  if(!AC){
+    var C=window.AudioContext||window.webkitAudioContext;
+    if(!C) return null;
+    AC=new C();
+    DEST=AC.createGain(); DEST.gain.value=.9; DEST.connect(AC.destination);
+    NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
+    var d=NB.getChannelData(0);
+    for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  }
+  if(AC.state==='suspended') AC.resume();
+  return AC;
+}
+
+function tone(f0,f1,dur,vol,type,t0){
+  if(!AC) return;
+  var t=(t0===undefined?AC.currentTime:t0);
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t);
+  if(f1&&f1!==f0) o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.05,dur*.25));
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(DEST);
+  o.start(t); o.stop(t+dur+.05);
+}
+
+function noiseHit(type,f0,f1,dur,vol,t0,rate){
+  if(!AC) return;
+  var t=(t0===undefined?AC.currentTime:t0);
+  var s=AC.createBufferSource(); s.buffer=NB; if(rate) s.playbackRate.value=rate;
+  var flt=AC.createBiquadFilter(); flt.type=type; flt.Q.value=type==='bandpass'?1.1:0.7;
+  flt.frequency.setValueAtTime(f0,t);
+  if(f1&&f1!==f0) flt.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+  var g=AC.createGain();
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.06,dur*.2));
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(flt); flt.connect(g); g.connect(DEST);
+  s.start(t,Math.random()*1.2); s.stop(t+dur+.05);
+}
+
+var S={
+  /* virada de página: farfalhar de papel + assentada */
+  turn:function(){
+    if(!AC) return; var t=AC.currentTime;
+    noiseHit('bandpass',700,4200,.42,.42,t);
+    noiseHit('highpass',2400,3600,.34,.24,t+.07,1.7);
+    tone(180,90,.16,.18,'sine',t+.30);
+  },
+  /* capa do livro abrindo: vento + impacto grave */
+  open:function(){
+    if(!AC) return; var t=AC.currentTime;
+    noiseHit('bandpass',300,3000,.75,.42,t);
+    tone(120,45,.9,.5,'sine',t+.22);
+    S.choir(t+.18,.7);
+    noiseHit('lowpass',900,180,.6,.3,t+.2);
+  },
+  /* livro fechando */
+  close:function(){
+    if(!AC) return; var t=AC.currentTime;
+    noiseHit('bandpass',2600,500,.5,.34,t);
+    tone(150,42,.5,.5,'sine',t+.28);
+  },
+  /* trovão épico */
+  thunder:function(){
+    if(!AC) return; var t=AC.currentTime;
+    noiseHit('lowpass',1600,90,1.5,.6,t);
+    noiseHit('lowpass',700,60,2.1,.5,t+.14);
+    tone(70,32,1.6,.5,'sine',t+.05);
+  },
+  /* impacto/boom de aura */
+  boom:function(){
+    if(!AC) return; var t=AC.currentTime;
+    tone(110,34,.9,.6,'sine',t);
+    noiseHit('lowpass',2400,110,.7,.42,t);
+    tone(58,26,1.2,.4,'triangle',t+.03);
+  },
+  /* coro épico (4 vozes) */
+  choir:function(t0,dur){
+    if(!AC) return;
+    var t=t0||AC.currentTime, d=dur||2.6;
+    var freqs=[196,261.6,329.6,392];
+    var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1500; lp.Q.value=.6;
+    var g=AC.createGain();
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.16,t+.55);
+    g.gain.setValueAtTime(.16,t+d*.55);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    lp.connect(g); g.connect(DEST);
+    for(var i=0;i<freqs.length;i++){
+      var o=AC.createOscillator(); o.type='sawtooth'; o.frequency.value=freqs[i];
+      var og=AC.createGain(); og.gain.value=.25;
+      var det=AC.createOscillator(); det.type='sine'; det.frequency.value=4.6+i;
+      var dg=AC.createGain(); dg.gain.value=1.6;
+      det.connect(dg); dg.connect(o.frequency);
+      o.connect(og); og.connect(lp);
+      o.start(t); o.stop(t+d+.1); det.start(t); det.stop(t+d+.1);
+    }
+  },
+  /* bumbo de guerra */
+  drum:function(){
+    if(!AC) return; var t=AC.currentTime;
+    tone(150,48,.34,.55,'sine',t);
+    noiseHit('lowpass',600,120,.3,.3,t);
+    tone(140,50,.3,.42,'sine',t+.42);
+    noiseHit('lowpass',520,110,.26,.24,t+.42);
+  },
+  /* estocada de espada */
+  shing:function(){
+    if(!AC) return; var t=AC.currentTime;
+    noiseHit('highpass',3200,7600,.34,.3,t);
+    tone(760,3400,.26,.16,'triangle',t+.02);
+    tone(1400,2600,.2,.1,'sine',t+.1);
+  },
+  /* sino/risada brilhante */
+  bell:function(){
+    if(!AC) return; var t=AC.currentTime;
+    var notes=[784,988,1175,1568];
+    for(var i=0;i<notes.length;i++) tone(notes[i],notes[i],.55,.1,'sine',t+i*.09);
+  },
+  /* vento gélido da janela aberta */
+  wind:function(){
+    if(!AC) return; var t=AC.currentTime;
+    noiseHit('bandpass',420,1200,2.6,.34,t);
+    noiseHit('bandpass',900,340,2.2,.24,t+.4);
+    var o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+    o.type='sine'; f.type='lowpass'; f.frequency.value=800;
+    o.frequency.setValueAtTime(320,t);
+    o.frequency.exponentialRampToValueAtTime(180,t+1.8);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.06,t+.5);
+    g.gain.exponentialRampToValueAtTime(.0001,t+2);
+    o.connect(f); f.connect(g); g.connect(DEST); o.start(t); o.stop(t+2.1);
+  },
+  /* rangido de madeira/janela */
+  creak:function(){
+    if(!AC) return; var t=AC.currentTime;
+    var o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+    o.type='sawtooth'; f.type='bandpass'; f.frequency.value=1100; f.Q.value=8;
+    o.frequency.setValueAtTime(140,t);
+    o.frequency.linearRampToValueAtTime(96,t+.5);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.14,t+.1);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.62);
+    o.connect(f); f.connect(g); g.connect(DEST); o.start(t); o.stop(t+.7);
+  },
+  /* batidas de coração */
+  heart:function(){
+    if(!AC) return; var t=AC.currentTime;
+    tone(62,30,.22,.55,'sine',t);
+    tone(58,28,.2,.42,'sine',t+.28);
+    tone(62,30,.22,.55,'sine',t+.95);
+    tone(58,28,.2,.42,'sine',t+1.23);
+  },
+  /* grilos da madrugada */
+  crickets:function(){
+    if(!AC) return; var t=AC.currentTime;
+    for(var i=0;i<9;i++){
+      var tt=t+i*.16;
+      tone(4200+((i%3)*320),4400+((i%3)*320),.05,.05,'square',tt);
+      tone(4300+((i%3)*320),4100+((i%3)*320),.04,.04,'square',tt+.07);
+    }
+  },
+  /* estrelas/brilho final */
+  sparkle:function(){
+    if(!AC) return; var t=AC.currentTime;
+    var n=[1046,1318,1568,2093,2637,3136];
+    for(var i=0;i<n.length;i++) tone(n[i],n[i]*1.01,.5,.07,'sine',t+i*.07);
+  },
+  /* grito da janela (ao clicar no texto) */
+  scream:function(){
+    if(!AC) return; var t=AC.currentTime;
+    var o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+    o.type='sawtooth'; f.type='bandpass'; f.frequency.value=1500; f.Q.value=3;
+    o.frequency.setValueAtTime(520,t);
+    o.frequency.exponentialRampToValueAtTime(940,t+.16);
+    o.frequency.exponentialRampToValueAtTime(430,t+.42);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.22,t+.04);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.46);
+    o.connect(f); f.connect(g); g.connect(DEST); o.start(t); o.stop(t+.5);
+  }
+};
+
+/* drone ambiente épico */
+function startAmbient(){
+  if(!AC||ambient) return;
+  ambient={nodes:[]};
+  var g=AC.createGain(); g.gain.value=0; g.connect(DEST);
+  var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=420; lp.connect(g);
+  [55,82.4,110].forEach(function(f,i){
+    var o=AC.createOscillator(); o.type=i===2?'triangle':'sine'; o.frequency.value=f;
+    var og=AC.createGain(); og.gain.value=i===2?.18:.34;
+    o.connect(og); og.connect(lp); o.start(); ambient.nodes.push(o);
+  });
+  var n=AC.createBufferSource(); n.buffer=NB; n.loop=true;
+  var nf=AC.createBiquadFilter(); nf.type='lowpass'; nf.frequency.value=300;
+  var ng=AC.createGain(); ng.gain.value=.05;
+  n.connect(nf); nf.connect(ng); ng.connect(g); n.start(); ambient.nodes.push(n);
+  g.gain.linearRampToValueAtTime(soundOn?.085:0, AC.currentTime+3);
+  ambient.gain=g;
+}
+function stopAmbient(){
+  if(!ambient) return;
+  try{
+    ambient.gain.gain.linearRampToValueAtTime(0,AC.currentTime+.6);
+    var nodes=ambient.nodes;
+    setTimeout(function(){ nodes.forEach(function(n){ try{n.stop()}catch(e){} }); },800);
+  }catch(e){}
+  ambient=null;
+}
+
+function play(name){
+  if(!soundOn) return;
+  if(!audio()) return;
+  try{ S[name] && S[name](); }catch(e){}
+}
+
+/* =======================================================
+   LIVRO — máquina de páginas
+   ======================================================= */
+var book=document.getElementById('book'),
+    leaves=[].slice.call(document.querySelectorAll('.leaf')),
+    prevBtn=document.getElementById('prev'),
+    nextBtn=document.getElementById('next'),
+    label=document.getElementById('label'),
+    dotsBox=document.getElementById('dots'),
+    MAX=5, state=0, timer=null;
+
+var LABELS=['CAPA · PÁGINA 1','PÁGINAS 2 – 3','PÁGINAS 4 – 5','PÁGINAS 6 – 7','PÁGINAS 8 – 9','PÁGINA 10 · FIM'];
+
+/* sons por abertura */
+var SPREAD_SFX={
+  0:['open'],
+  1:['wind','creak','boom'],
+  2:['drum','crickets'],
+  3:['bell','shing'],
+  4:['choir','thunder'],
+  5:['choir','sparkle','boom']
+};
+
+for(var i=0;i<=MAX;i++){
+  var dot=document.createElement('i');
+  dot.dataset.s=i;
+  dot.addEventListener('click',function(){ goTo(parseInt(this.dataset.s,10)); });
+  dotsBox.appendChild(dot);
+}
+
+function visibleFaces(){
+  if(state===0) return [leaves[0].querySelector('.front')];
+  return [leaves[state-1].querySelector('.back'), leaves[state].querySelector('.front')];
+}
+
+function render(){
+  book.classList.toggle('closed', state===0);
+  leaves.forEach(function(lf,idx){
+    var l=idx+1;
+    var flipped = state>0 && l<=state;
+    lf.classList.toggle('flipped',flipped);
+    lf.style.zIndex = flipped ? (60+l) : (50-l);
+  });
+  visibleFaces().forEach(function(f){
+    var pg=f.querySelector('.pg'); if(!pg) return;
+    pg.classList.remove('anim'); void pg.offsetWidth; pg.classList.add('anim');
+  });
+  label.textContent=LABELS[state];
+  [].slice.call(dotsBox.children).forEach(function(d,i){ d.classList.toggle('on',i===state); });
+  prevBtn.disabled = state===0;
+  nextBtn.disabled = state===MAX;
+}
+
+function sfxFor(target){
+  if(!soundOn) return;
+  var list=SPREAD_SFX[target]||[];
+  list.forEach(function(name,i){ setTimeout(function(){ play(name); }, i*430); });
+}
+
+function goTo(s){
+  s=Math.max(0,Math.min(MAX,s));
+  if(s===state) return;
+  var opening=(state===0&&s===1), closing=(state===1&&s===0);
+  var moving = (s>state) ? state+1 : state;   /* folha que gira */
+  state=s;
+  render();
+  var lf=leaves[moving-1];
+  if(lf){
+    lf.classList.add('turning');
+    setTimeout(function(){ lf.classList.remove('turning'); },900);
+  }
+  if(opening){ play('open'); startAmbient(); }
+  else if(closing){ play('close'); }
+  else { play('turn'); }
+  if(timer) clearTimeout(timer);
+  timer=setTimeout(function(){ sfxFor(s); }, (opening||closing)?900:700);
+}
+
+nextBtn.addEventListener('click',function(){ goTo(state+1); });
+prevBtn.addEventListener('click',function(){ goTo(state-1); });
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); goTo(state+1); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); goTo(state-1); }
+  else if(e.key==='c'||e.key==='C'){ goTo(0); }
+  else if(e.key==='Enter'&&state===0){ goTo(1); }
+});
+
+/* capa: clique para abrir */
+leaves[0].querySelector('.cover').addEventListener('click',function(){ if(state===0) goTo(1); });
+
+/* swipe */
+var sx=null,sy=null;
+document.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+document.addEventListener('touchend',function(e){
+  if(sx===null) return;
+  var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){ dx<0?goTo(state+1):goTo(state-1); }
+  sx=null;
+},{passive:true});
+
+/* =======================================================
+   PÁGINA 2 — "MIGUEL MINHA JANELA TA ABERTA!"
+   ======================================================= */
+var wall=document.getElementById('janelaWall');
+var rots=[-7,-3,-1.5,2,5,-5,3.5,-2,6,-4,1.5,4,-6,2.5];
+var TEXTA='MIGUEL MINHA JANELA TA ABERTA!';
+for(var k=0;k<36;k++){
+  var sp=document.createElement('span');
+  sp.className='jl';
+  sp.textContent=TEXTA;
+  sp.style.setProperty('--r',rots[k%rots.length]+'deg');
+  sp.style.setProperty('--fs',(9.5+(k*5)%6)+'px');
+  sp.style.setProperty('--fw',(k%5===0)?'700':'400');
+  sp.style.setProperty('--o',(0.42+((k*13)%55)/100).toFixed(2));
+  sp.style.marginTop=(((k*17)%7)-3)+'px';
+  wall.appendChild(sp);
+}
+[['h1',-3.5],['h2',2.6]].forEach(function(cfg){
+  var h=document.createElement('span');
+  h.className='jl hero '+cfg[0];
+  h.textContent=TEXTA;
+  h.style.setProperty('--r',cfg[1]+'deg');
+  wall.appendChild(h);
+});
+wall.addEventListener('click',function(e){
+  if(e.target.classList.contains('jl')) play('scream');
+});
+
+/* =======================================================
+   POEIRA / AJUSTE DE ESCALA
+   ======================================================= */
+var dust=document.getElementById('dust');
+for(var p=0;p<26;p++){
+  var d=document.createElement('i');
+  d.style.left=(Math.random()*100)+'%';
+  d.style.width=d.style.height=(1.5+Math.random()*3).toFixed(1)+'px';
+  d.style.animationDuration=(14+Math.random()*22).toFixed(1)+'s';
+  d.style.animationDelay=(-Math.random()*30).toFixed(1)+'s';
+  d.style.opacity=(.2+Math.random()*.5).toFixed(2);
+  dust.appendChild(d);
+}
+
+var scaler=document.getElementById('scaler');
+function fit(){
+  var st=document.querySelector('.stage');
+  var w=st.clientWidth-24, h=st.clientHeight-16;
+  var s=Math.min(w/1120,h/700);
+  s=Math.max(.24,Math.min(1.05,s));
+  scaler.style.setProperty('--s',s);
+}
+window.addEventListener('resize',fit);
+fit();
+
+/* =======================================================
+   SOM
+   ======================================================= */
+/* =======================================================
+   REALISMO 3D — reflexo nas folhas + inclinação do livro
+   ======================================================= */
+document.querySelectorAll('.face').forEach(function(f){
+  var g=document.createElement('div');
+  g.className='glare';
+  f.appendChild(g);
+});
+
+var wrap=document.getElementById('bookWrap');
+var tX=0,tY=1.2,cX=0,cY=1.2,rafId=null;
+function tilt(){
+  cX+=(tX-cX)*.075; cY+=(tY-cY)*.075;
+  wrap.style.setProperty('--ry',cX.toFixed(3)+'deg');
+  wrap.style.setProperty('--rx',cY.toFixed(3)+'deg');
+  book.style.setProperty('--lx',(50+cX*5.5).toFixed(1)+'%');
+  document.documentElement.style.setProperty('--cx',(46+cX*6).toFixed(1)+'%');
+  if(Math.abs(tX-cX)>.01||Math.abs(tY-cY)>.01){ rafId=requestAnimationFrame(tilt); }
+  else rafId=null;
+}
+window.addEventListener('mousemove',function(e){
+  var w=window.innerWidth||1, h=window.innerHeight||1;
+  tX=((e.clientX/w)-.5)*9;
+  tY=1.2-((e.clientY/h)-.5)*5;
+  if(!rafId) rafId=requestAnimationFrame(tilt);
+});
+window.addEventListener('deviceorientation',function(e){
+  if(e.gamma===null||e.gamma===undefined) return;
+  tX=Math.max(-7,Math.min(7,e.gamma*.35));
+  tY=Math.max(-4,Math.min(6,1.2-e.beta*.04));
+  if(!rafId) rafId=requestAnimationFrame(tilt);
+});
+
+var sb=document.getElementById('soundBtn');
+sb.addEventListener('click',function(){
+  soundOn=!soundOn;
+  sb.classList.toggle('off',!soundOn);
+  sb.textContent= soundOn? '🔊 SOM: LIGADO' : '🔇 SOM: MUDO';
+  if(!audio()) return;
+  DEST.gain.linearRampToValueAtTime(soundOn?.9:0, AC.currentTime+.25);
+  if(soundOn){ if(state>0) startAmbient(); }
+  else { stopAmbient(); }
+});
+
+render();
+
+/* link direto: diario-goiano.html#p3 abre já naquela abertura */
+var hm=/^#p([0-9]|10)$/.exec(location.hash);
+if(hm){
+  var target=parseInt(hm[1],10);
+  var st = target===1 ? 0 : Math.min(5,Math.ceil((target-1)/2));
+  setTimeout(function(){ goTo(st); },350);
+}
+})();
+</script>
+</body>
+</html>
